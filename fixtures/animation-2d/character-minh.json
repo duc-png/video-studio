@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "characterId": "minh-student",
+  "name": "Minh",
+  "versionId": "v1",
+  "approval": "test-only",
+  "palette": {
+    "hair": "#1d243b",
+    "skin": "#f4c7a1",
+    "scarf": "#f2c94c",
+    "shirt": "#e05a3a",
+    "pants": "#264653",
+    "shoes": "#5c3d2e"
+  },
+  "proportions": {
+    "headRadius": 32,
+    "torsoWidth": 56,
+    "torsoHeight": 88,
+    "scarfHeight": 16,
+    "armLength": 64,
+    "legLength": 78
+  },
+  "landmarks": [
+    "Chỏm tóc mái xanh đen (#1d243b)",
+    "Khăn quàng cổ vàng nghệ (#f2c94c) giữa đầu và thân áo",
+    "Áo khoác cam đất (#e05a3a) tỷ lệ thân/đầu cố định"
+  ]
+}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#eef3f6"/>
+  <rect x="48" y="48" width="640" height="624" rx="24" fill="#dce5ea" stroke="#b9c9d2" stroke-width="2"/>
+  <line x1="120" y1="580" x2="616" y2="580" stroke="#9eb2be" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Nhân vật chuẩn Minh (scale = 1.45, gốc bàn chân tại x=368, y=580) -->
+  <g transform="translate(368 580) scale(1.45)">
+    <!-- Chân trái & phải -->
+    <rect x="-19" y="-78" width="16" height="78" rx="8" fill="#264653"/>
+    <rect x="-21" y="-12" width="26" height="14" rx="6" fill="#5c3d2e"/>
+    <rect x="3" y="-78" width="16" height="78" rx="8" fill="#264653"/>
+    <rect x="1" y="-12" width="26" height="14" rx="6" fill="#5c3d2e"/>
+
+    <!-- Tay sau -->
+    <g transform="translate(-24 -156) rotate(8)">
+      <rect x="-7" y="0" width="14" height="64" rx="7" fill="#e05a3a"/>
+    </g>
+
+    <!-- Thân áo cam đất -->
+    <rect x="-28" y="-166" width="56" height="88" rx="16" fill="#e05a3a"/>
+
+    <!-- Khăn quàng vàng nghệ -->
+    <rect x="-31" y="-170" width="62" height="16" rx="8" fill="#f2c94c"/>
+    <rect x="8" y="-158" width="13" height="28" rx="5" fill="#f2c94c"/>
+
+    <!-- Tay trước + bàn tay -->
+    <g transform="translate(24 -156) rotate(-8)">
+      <rect x="-7" y="0" width="14" height="64" rx="7" fill="#e05a3a"/>
+      <circle cx="0" cy="67" r="8" fill="#f4c7a1"/>
+    </g>
+
+    <!-- Đầu + tóc mái xanh đen -->
+    <g transform="translate(0 -200)">
+      <circle cx="0" cy="0" r="32" fill="#f4c7a1"/>
+      <path d="M -34 -6 A 34 34 0 0 1 34 -6 Z" fill="#1d243b"/>
+      <path d="M 10 -34 Q 22 -47 26 -35 Z" fill="#1d243b"/>
+      <circle cx="12" cy="-2" r="3.6" fill="#1d243b"/>
+    </g>
+  </g>
+
+  <!-- Bảng thông số bảng màu & tỷ lệ khóa ở cột phải (x >= 736) -->
+  <rect x="736" y="48" width="496" height="624" rx="24" fill="#ffffff" stroke="#cbd8df" stroke-width="2"/>
+  <rect x="776" y="96" width="56" height="56" rx="12" fill="#1d243b"/>
+  <rect x="852" y="96" width="56" height="56" rx="12" fill="#f4c7a1" stroke="#cbd8df"/>
+  <rect x="928" y="96" width="56" height="56" rx="12" fill="#f2c94c"/>
+  <rect x="1004" y="96" width="56" height="56" rx="12" fill="#e05a3a"/>
+  <rect x="1080" y="96" width="56" height="56" rx="12" fill="#264653"/>
+  <rect x="776" y="184" width="416" height="12" rx="6" fill="#dce5ea"/>
+  <rect x="776" y="216" width="320" height="12" rx="6" fill="#dce5ea"/>
+  <rect x="776" y="248" width="368" height="12" rx="6" fill="#dce5ea"/>
+</svg>

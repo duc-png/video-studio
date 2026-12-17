@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="cotton" x1="0" y1=".15" x2="1" y2=".8" gradientUnits="objectBoundingBox">
+      <stop stop-color="#2f45b7"/>
+      <stop offset=".35" stop-color="#586ce0"/>
+      <stop offset=".69" stop-color="#4356c4"/>
+      <stop offset="1" stop-color="#243590"/>
+    </linearGradient>
+    <linearGradient id="collar" x2=".55" y2="1">
+      <stop stop-color="#7c8cea"/>
+      <stop offset="1" stop-color="#2b3fa2"/>
+    </linearGradient>
+    <pattern id="knit" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M1 1l2 2-2 2m4-2v2" fill="none" stroke="#dae0ff" stroke-opacity=".22" stroke-width=".7"/>
+    </pattern>
+    <path id="body" d="M421 608Q460 633 540 635Q620 633 659 608L820 670Q858 688 881 745L966 962Q911 1010 821 1027L779 954L802 1464Q714 1496 540 1494Q366 1496 278 1464L301 954L259 1027Q169 1010 114 962L199 745Q222 688 260 670Z"/>
+  </defs>
+  <use href="#body" fill="url(#cotton)" stroke="#28398b" stroke-width="3"/>
+  <use href="#body" fill="url(#knit)" opacity=".48"/>
+  <path d="M301 954q36-108 29-246M779 954q-36-108-29-246M122 941q57 49 147 64m689-64q-57 49-147 64M282 1439q93 29 258 27 165 2 258-27" fill="none" stroke="#d0d8ff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M296 1362q92-26 132-103m358 88q-70-35-101-96" fill="none" stroke="#243590" stroke-opacity=".18" stroke-width="5"/>
+  <path d="M409 607q45-37 131-35 86-2 131 35l-45 97H454Z" fill="#263584"/>
+  <path d="M514 685h54v193q-26 9-54 0Z" fill="#354ab3" stroke="#788be6" stroke-width="2"/>
+  <path d="M414 603q27 47 118 77l-75 82-61-111Zm252 0q-27 47-118 77l75 82 61-111Z" fill="url(#collar)" stroke="#253681" stroke-width="3"/>
+  <path d="M413 620q31 39 104 63m150-63q-31 39-104 63" fill="none" stroke="#c5d1ff" stroke-opacity=".65" stroke-width="2" stroke-dasharray="3 4"/>
+  <g fill="#cbd4ff" stroke="#243590" stroke-width="3">
+    <circle cx="541" cy="743" r="8"/><circle cx="541" cy="797" r="8"/><circle cx="541" cy="850" r="8"/>
+  </g>
+  <path d="M650 874l18-19 18 19-18 19Zm8 0 10 10 10-10-10-10Z" fill="#e1e7ff" fill-rule="evenodd"/>
+  <path d="M731 1452l25-5 4 21-25 5Z" fill="#dde2f6" stroke="#303e97" stroke-width="2"/>
+</svg>

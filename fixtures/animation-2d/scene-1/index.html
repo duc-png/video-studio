@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Minh - Cảnh 1: Sân gạch buổi sớm</title>
+  <style>html, body { margin: 0; overflow: hidden; background: #cfe5e0; } canvas { display: block; }</style>
+</head>
+<body>
+  <canvas id="scene" width="1280" height="720"></canvas>
+  <script type="module">
+    import { clamp, lerp, ss } from '/core/lib.js';
+    import { blendMotions, evaluateMotion } from '/studio-2d/motion-library.mjs';
+    import { drawCharacterMinh } from '/studio-2d/character-2d.mjs';
+
+    const spec = await (await fetch('/studio-2d/character-minh.json')).json();
+    const canvas = document.querySelector('#scene');
+    const ctx = canvas.getContext('2d');
+
+    function drawBackground(t) {
+      const sky = ctx.createLinearGradient(0, 0, 0, 520);
+      sky.addColorStop(0, '#d8ece8');
+      sky.addColorStop(1, '#b7d7d0');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 1280, 520);
+
+      // Tán cây xanh mát phía xa
+      ctx.fillStyle = '#5c8d7d';
+      for (const [cx, cy, r] of [[210, 360, 130], [330, 380, 105], [1050, 355, 140]]) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Tường thấp và ghế đá sân trường
+      ctx.fillStyle = '#97b3ad';
+      ctx.fillRect(0, 455, 1280, 65);
+      ctx.fillStyle = '#6f8782';
+      ctx.fillRect(830, 470, 210, 18);
+      ctx.fillRect(855, 488, 18, 34);
+      ctx.fillRect(995, 488, 18, 34);
+
+      // Nền sân gạch xám xanh dịu
+      ctx.fillStyle = '#89a39d';
+      ctx.fillRect(0, 520, 1280, 200);
+      ctx.strokeStyle = '#79938d';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 9; i++) {
+        const x = i * 160 - ((t * 12) % 160) * 0;
+        ctx.beginPath();
+        ctx.moveTo(x, 520);
+        ctx.lineTo(x - 70, 720);
+        ctx.stroke();
+      }
+    }
+
+    function draw(t) {
+      drawBackground(t);
+      const walkProgress = ss(clamp(t / 2.2, 0, 1));
+      const blendToWave = ss(clamp((t - 2.0) / 0.45, 0, 1));
+      const x = lerp(360, 590, walkProgress);
+      const pose = blendToWave <= 0
+        ? evaluateMotion('walk-stride', t)
+        : blendMotions('walk-stride', 'wave-greet', t, blendToWave);
+
+      // Bóng đổ mềm dưới chân
+      ctx.fillStyle = 'rgba(45, 68, 64, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(x, 604, 46, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawCharacterMinh(ctx, spec, pose, { x, y: 600, scale: 1.38, facing: 1 });
+    }
+
+    window.DUR = 5;
+    window.render = draw;
+    draw(0);
+    window.READY = true;
+  </script>
+</body>
+</html>

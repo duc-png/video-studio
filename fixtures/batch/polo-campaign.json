@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "batchId": "polo-campaign-v1",
+  "budget": {
+    "currency": "USD",
+    "maxEstimatedUsd": 0,
+    "paidActionsApproved": false,
+    "externalActionsApproved": false
+  },
+  "items": [
+    {
+      "itemId": "master-navy-9x16",
+      "manifest": "../polo/project.json"
+    },
+    {
+      "itemId": "emerald-9x16",
+      "manifest": "../polo/project.json",
+      "color": "emerald"
+    },
+    {
+      "itemId": "emerald-4x5-hook-b",
+      "manifest": "../polo/project.json",
+      "color": "emerald",
+      "canvas": { "width": 1080, "height": 1350, "fps": 30 },
+      "copy": { "hook": "MẶC ĐẸP\nMỖI NGÀY", "cta": "CHỌN MẪU" }
+    },
+    {
+      "itemId": "duplicate-navy-9x16",
+      "manifest": "../polo/project.json"
+    },
+    {
+      "itemId": "master-navy-4k",
+      "manifest": "../polo/project.json",
+      "canvas": { "width": 2160, "height": 3840, "fps": 30 }
+    }
+  ]
+}

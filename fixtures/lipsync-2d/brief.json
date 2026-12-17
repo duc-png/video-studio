@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Minh chia sẻ về thói quen đọc chậm",
+  "workflow": "animation-2d",
+  "audience": "Người trẻ rèn luyện sự tập trung và tư duy mạch lạc",
+  "goal": "Thử nghiệm nhân vật 2D Minh nói tiếng Việt tự nhiên bằng Piper Neural TTS kết hợp khớp khẩu hình Rhubarb Lip Sync qua hai bối cảnh",
+  "maxSeconds": 20,
+  "opening": "Xin chào, mỗi sáng mình dành mười lăm phút đọc chậm một trang sách hay.",
+  "message": "Khi đọc thành tiếng và suy ngẫm, từng ý tưởng trở nên sáng rõ hơn rất nhiều.",
+  "closing": "Thói quen nhỏ giúp tâm trí vững vàng mỗi ngày."
+}

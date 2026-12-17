@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Minh Lip Sync - Cảnh 1</title>
+  <style>html, body { margin: 0; overflow: hidden; background: #cfe5e0; } canvas { display: block; }</style>
+</head>
+<body>
+  <canvas id="scene" width="1280" height="720"></canvas>
+  <script type="module">
+    import { clamp, ss } from '/core/lib.js';
+    import { blendMotions } from '/studio-2d/motion-library.mjs';
+    import { drawCharacterMinh } from '/studio-2d/character-2d.mjs';
+    import { sceneVisemeAt, validateRhubarbTrack } from '/studio-2d/lipsync-2d.mjs';
+
+    const spec = await (await fetch('/studio-2d/character-minh.json')).json();
+    const track = await (await fetch('/studio-2d/shot-1.visemes.json')).json();
+    const mouthCues = validateRhubarbTrack(track);
+    const maxSpeech = track.metadata?.duration ?? Infinity;
+    const timing = await (await fetch('/studio-2d/lipsync-timing.json')).json();
+
+    const canvas = document.querySelector('#scene');
+    const ctx = canvas.getContext('2d');
+
+    function drawCourtyard() {
+      const sky = ctx.createLinearGradient(0, 0, 0, 560);
+      sky.addColorStop(0, '#d8ece8');
+      sky.addColorStop(1, '#b7d7d0');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 1280, 560);
+
+      ctx.fillStyle = '#5c8d7d';
+      for (const [cx, cy, r] of [[180, 390, 145], [980, 375, 165], [1130, 410, 120]]) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = '#97b3ad';
+      ctx.fillRect(0, 500, 1280, 60);
+      ctx.fillStyle = '#89a39d';
+      ctx.fillRect(0, 560, 1280, 160);
+    }
+
+    function draw(t) {
+      drawCourtyard();
+      const greetWeight = 1 - ss(clamp((t - 1.4) / 0.6, 0, 1));
+      const basePose = blendMotions('idle-breathe', 'wave-greet', t, greetWeight * 0.85);
+      const viseme = sceneVisemeAt(mouthCues, t, 6 / 30, maxSpeech);
+
+      ctx.fillStyle = 'rgba(45, 68, 64, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(460, 692, 66, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawCharacterMinh(ctx, spec, { ...basePose, viseme }, { x: 460, y: 688, scale: 2.1, facing: 1 });
+    }
+
+    window.DUR = timing.scene1Seconds;
+    window.render = draw;
+    draw(0);
+    window.READY = true;
+  </script>
+</body>
+</html>

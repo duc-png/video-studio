@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Nhịp 3 - Trăng tròn đáy nước</title>
+  <style>html,body { margin: 0; overflow: hidden; background: #101829; } canvas { display: block; }</style>
+</head>
+<body>
+  <canvas id="scene" width="1280" height="720"></canvas>
+  <script type="module">
+    import { clamp, lerp, ss } from '/core/lib.js';
+    const canvas = document.querySelector('#scene');
+    const ctx = canvas.getContext('2d');
+    const horizon = 420;
+    const fireflies = [[260, 480, 0.7], [410, 520, 1.3], [880, 500, 0.9], [1010, 460, 1.7]];
+
+    function draw(t) {
+      const sky = ctx.createLinearGradient(0, 0, 0, 720);
+      sky.addColorStop(0, '#0f1726');
+      sky.addColorStop(0.58, '#22334b');
+      sky.addColorStop(0.59, '#18283d');
+      sky.addColorStop(1, '#0e1826');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 1280, 720);
+
+      // Trăng tròn trên trời
+      ctx.fillStyle = '#f4ebd0';
+      ctx.beginPath();
+      ctx.arc(640, 175, 62, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#6f8ea3';
+      ctx.fillRect(0, horizon, 1280, 2);
+
+      // Bóng trăng tụ dần thành hình tròn tĩnh dưới mặt hồ
+      const calm = ss(clamp(t / 3.2, 0, 1));
+      for (let band = 0; band < 9; band++) {
+        const dy = (band - 4) * 12;
+        const jitter = Math.sin(t * 2.4 + band) * lerp(26, 1.2, calm);
+        const halfW = Math.sqrt(Math.max(0, 58 * 58 - dy * dy)) * lerp(1.25, 1, calm);
+        ctx.globalAlpha = lerp(0.38, 0.78, calm);
+        ctx.fillStyle = '#f4ebd0';
+        ctx.beginPath();
+        ctx.roundRect(640 - halfW + jitter, horizon + 135 + dy - 4, halfW * 2, 7, 3.5);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      for (const [fx, fy, speed] of fireflies) {
+        const y = fy - t * 18 * speed;
+        ctx.globalAlpha = 0.55 + 0.35 * Math.sin(t * 3 + fx);
+        ctx.fillStyle = '#f7d98c';
+        ctx.beginPath();
+        ctx.arc(fx + Math.sin(t * 1.5 + speed) * 10, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    window.DUR = 5;
+    window.render = draw;
+    draw(0);
+    window.READY = true;
+  </script>
+</body>
+</html>

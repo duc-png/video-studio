@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Khoảng lặng</title>
+  <style>html,body { margin: 0; overflow: hidden; background: #181e31; } canvas { display: block; }</style>
+</head>
+<body>
+  <canvas id="scene" width="1280" height="720" aria-label="Một giọt nước mở ra các vòng sóng"></canvas>
+  <script type="module">
+    import { clamp, lerp, ss } from '/core/lib.js';
+
+    const canvas = document.querySelector('#scene');
+    const ctx = canvas.getContext('2d');
+    const surfaceY = 458;
+    const centerX = 640;
+    const sky = ctx.createLinearGradient(0, 0, 0, 720);
+    sky.addColorStop(0, '#181e31');
+    sky.addColorStop(0.64, '#35485c');
+    sky.addColorStop(0.65, '#27394f');
+    sky.addColorStop(1, '#182437');
+    const stars = [[86,127,2], [190,205,2], [307,73,3], [475,122,2], [805,95,2], [974,223,3], [1044,116,2], [1174,242,2]];
+
+    function draw(time) {
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 1280, 720);
+      ctx.fillStyle = '#92aab9';
+      for (const [x, y, size] of stars) ctx.fillRect(x, y, size, size);
+
+      ctx.fillStyle = '#ccd8cf';
+      ctx.beginPath();
+      ctx.arc(935, 155, 55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#2a3b50';
+      ctx.beginPath();
+      ctx.moveTo(0, surfaceY);
+      ctx.bezierCurveTo(155, 278, 232, 326, 355, 389);
+      ctx.bezierCurveTo(530, 484, 723, 331, 856, 362);
+      ctx.bezierCurveTo(1030, 265, 1120, 325, 1280, 390);
+      ctx.lineTo(1280, surfaceY);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#809ba4';
+      ctx.fillRect(0, surfaceY, 1280, 2);
+      for (let index = 0; index < 4; index++) {
+        const progress = clamp((time - 0.8 - index * 0.27) / 2.6, 0, 1);
+        if (!progress || progress === 1) continue;
+        ctx.globalAlpha = 0.65 * (1 - progress);
+        ctx.strokeStyle = '#bfdcd3';
+        ctx.lineWidth = lerp(3, 1, progress);
+        ctx.beginPath();
+        ctx.ellipse(centerX, surfaceY + 1, lerp(8, 470, progress), lerp(2, 49, progress), 0, 0, Math.PI);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      if (time < 0.8) {
+        const y = lerp(292, surfaceY - 5, ss(clamp(time / 0.8, 0, 1)));
+        ctx.fillStyle = '#a9e0d5';
+        ctx.beginPath();
+        ctx.ellipse(centerX, y, 7, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    window.DUR = 4;
+    window.render = draw;
+    draw(0);
+    window.READY = true;
+  </script>
+</body>
+</html>

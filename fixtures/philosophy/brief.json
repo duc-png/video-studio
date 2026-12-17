@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Ba nhịp của nước",
+  "workflow": "philosophy",
+  "audience": "Người trẻ tìm sự tĩnh tâm giữa nhịp sống gấp",
+  "goal": "Minh họa ba trạng thái của tâm trí qua hình ảnh giọt nước, sóng giao thoa và ánh trăng phản chiếu",
+  "maxSeconds": 24,
+  "opening": "Mọi xao động đều bắt đầu từ một giọt nghĩ suy rơi xuống.",
+  "message": "Khi sóng chồng lên sóng, đừng lấy tay đè mặt nước.",
+  "closing": "Chỉ cần ngừng khuấy động, trăng tự khắc hiện tròn."
+}

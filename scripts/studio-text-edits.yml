@@ -1,0 +1,4 @@
+services:
+  api:
+    environment:
+      TEXT_PATCH_WRITES: 'true'

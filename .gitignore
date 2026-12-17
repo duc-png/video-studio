@@ -1,0 +1,25 @@
+# Runtime nhị phân ghim phiên bản (Node, Chromium, FFmpeg, whisper.cpp, node_modules)
+/.runtime/
+node_modules/
+
+# Đầu ra render, ZIP, SQLite và nhật ký cục bộ (tái tạo qua CLI)
+/outputs/
+/exports/
+
+# Video MP4 tùy chọn khi build portal với --with-videos (giữ repo nhẹ)
+/portal/media/videos/
+
+# Tệp môi trường, bí mật & tạm hệ điều hành
+.env
+.env.*
+*.pem
+*.key
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "projectId": "polo-synthetic",
+  "template": "polo",
+  "mode": "synthetic",
+  "approval": "test-only",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30 },
+  "audio": "silent",
+  "scene": {
+    "sceneId": "polo-one",
+    "startFrame": 0,
+    "durationFrames": 300,
+    "approval": "test-only",
+    "background": "polo-background",
+    "foreground": "polo-foreground",
+    "font": "polo-font",
+    "hook": "GỌN GÀNG\nMỖI NGÀY"
+  },
+  "assets": [
+    {
+      "assetId": "polo-background",
+      "versionId": "v1",
+      "role": "background",
+      "path": "background.svg",
+      "sha256": "a4bd38feecb0a4358b75bcc0ed0ec9e86e92f2b7e58f975c83de851b5327ec1a",
+      "approval": "test-only",
+      "provenance": { "source": "Nền vector tổng hợp được vẽ cho phép thử polo.", "license": "Tài sản minh họa nội bộ cho kiểm thử." }
+    },
+    {
+      "assetId": "polo-foreground",
+      "versionId": "v1",
+      "role": "foreground",
+      "path": "foreground.svg",
+      "sha256": "785aaa222da4bba27dba1bca0bad86f34019c173543af4a65487c2b0acd41c13",
+      "approval": "test-only",
+      "provenance": { "source": "Áo polo vector tổng hợp được vẽ cho phép thử, trên nền trong suốt.", "license": "Tài sản minh họa nội bộ cho kiểm thử." }
+    },
+    {
+      "assetId": "polo-font",
+      "versionId": "inter-extrabold-v1",
+      "role": "font",
+      "path": "polo-bold.ttf",
+      "sha256": "eec66af7f2337bd34fe6e801cf92ededcb57a20c0d7bc40a61d4eefcbe3dd40c",
+      "approval": "approved",
+      "provenance": {
+        "source": "openmotion/template-library/decision-tree/vendor/fonts/inter-eec66af7f233.ttf",
+        "license": "SIL OFL 1.1",
+        "licenseFile": { "path": "font-OFL.txt", "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57" }
+      }
+    }
+  ]
+}

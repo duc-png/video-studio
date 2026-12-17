@@ -1,0 +1,2993 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "production"
+          ]
+        },
+        "approval": {
+          "type": "string",
+          "enum": [
+            "test-only",
+            "approved"
+          ]
+        },
+        "audio": {
+          "type": "string",
+          "const": "silent"
+        },
+        "template": {
+          "type": "string",
+          "const": "polo"
+        },
+        "canvas": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "const": 1080
+                },
+                "height": {
+                  "type": "number",
+                  "const": 1920
+                },
+                "fps": {
+                  "type": "number",
+                  "const": 30
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "fps"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "const": 1080
+                },
+                "height": {
+                  "type": "number",
+                  "const": 1350
+                },
+                "fps": {
+                  "type": "number",
+                  "const": 30
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "fps"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "const": 2160
+                },
+                "height": {
+                  "type": "number",
+                  "const": 3840
+                },
+                "fps": {
+                  "type": "number",
+                  "const": 30
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "fps"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "scene": {
+          "type": "object",
+          "properties": {
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "startFrame": {
+              "type": "number",
+              "const": 0
+            },
+            "durationFrames": {
+              "type": "number",
+              "const": 300
+            },
+            "approval": {
+              "type": "string",
+              "enum": [
+                "test-only",
+                "approved"
+              ]
+            },
+            "background": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "foreground": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "font": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "hook": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 42
+            },
+            "cta": {
+              "default": "ĐẶT NGAY",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 22
+            }
+          },
+          "required": [
+            "sceneId",
+            "startFrame",
+            "durationFrames",
+            "approval",
+            "background",
+            "foreground",
+            "font",
+            "hook"
+          ],
+          "additionalProperties": false
+        },
+        "assets": {
+          "minItems": 3,
+          "maxItems": 3,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assetId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              "versionId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "approval": {
+                "type": "string",
+                "enum": [
+                  "test-only",
+                  "approved"
+                ]
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "background",
+                  "foreground",
+                  "font"
+                ]
+              },
+              "provenance": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "license": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "licenseFile": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "derivedFrom": {
+                    "type": "object",
+                    "properties": {
+                      "assetId": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                      },
+                      "versionId": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "region": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "mask": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "sha256"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "assetId",
+                      "versionId",
+                      "sha256",
+                      "region"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "source",
+                  "license"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "assetId",
+              "versionId",
+              "path",
+              "sha256",
+              "approval",
+              "role",
+              "provenance"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "projectId",
+        "mode",
+        "approval",
+        "audio",
+        "template",
+        "canvas",
+        "scene",
+        "assets"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "production"
+          ]
+        },
+        "approval": {
+          "type": "string",
+          "enum": [
+            "test-only",
+            "approved"
+          ]
+        },
+        "audio": {
+          "type": "string",
+          "const": "silent"
+        },
+        "template": {
+          "type": "string",
+          "const": "clip"
+        },
+        "canvas": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 4096,
+              "multipleOf": 2
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 4096,
+              "multipleOf": 2
+            },
+            "fps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "durationFrames": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 216000
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "fps",
+            "durationFrames"
+          ],
+          "additionalProperties": false
+        },
+        "scene": {
+          "type": "object",
+          "properties": {
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "approval": {
+              "type": "string",
+              "enum": [
+                "test-only",
+                "approved"
+              ]
+            },
+            "video": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "startFrame": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 215999
+            },
+            "durationFrames": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 216000
+            },
+            "sourceStartFrame": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 215999
+            }
+          },
+          "required": [
+            "sceneId",
+            "approval",
+            "video",
+            "startFrame",
+            "durationFrames",
+            "sourceStartFrame"
+          ],
+          "additionalProperties": false
+        },
+        "assets": {
+          "minItems": 1,
+          "maxItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assetId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              "versionId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "approval": {
+                "type": "string",
+                "enum": [
+                  "test-only",
+                  "approved"
+                ]
+              },
+              "role": {
+                "type": "string",
+                "const": "video"
+              },
+              "frames": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 216000
+              },
+              "provenance": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "license": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "licenseFile": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "derivedFrom": {
+                    "type": "object",
+                    "properties": {
+                      "assetId": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                      },
+                      "versionId": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "region": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "mask": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "sha256"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "assetId",
+                      "versionId",
+                      "sha256",
+                      "region"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "provider": {
+                    "type": "string",
+                    "enum": [
+                      "local",
+                      "lemo",
+                      "ai",
+                      "blender"
+                    ]
+                  },
+                  "generator": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "sourceJobId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
+                  },
+                  "blendSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "credit": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "normalization": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "frameCountCheck": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 216000
+                  }
+                },
+                "required": [
+                  "source",
+                  "license",
+                  "provider"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "assetId",
+              "versionId",
+              "path",
+              "sha256",
+              "approval",
+              "role",
+              "frames",
+              "provenance"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "projectId",
+        "mode",
+        "approval",
+        "audio",
+        "template",
+        "canvas",
+        "scene",
+        "assets"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "production"
+          ]
+        },
+        "approval": {
+          "type": "string",
+          "enum": [
+            "test-only",
+            "approved"
+          ]
+        },
+        "audio": {
+          "type": "string",
+          "const": "required"
+        },
+        "template": {
+          "type": "string",
+          "const": "narrated-clip"
+        },
+        "canvas": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 4096,
+              "multipleOf": 2
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 4096,
+              "multipleOf": 2
+            },
+            "fps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "durationFrames": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 216000
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "fps",
+            "durationFrames"
+          ],
+          "additionalProperties": false
+        },
+        "scene": {
+          "type": "object",
+          "properties": {
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "approval": {
+              "type": "string",
+              "enum": [
+                "test-only",
+                "approved"
+              ]
+            },
+            "video": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "startFrame": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 215999
+            },
+            "durationFrames": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 216000
+            },
+            "sourceStartFrame": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 215999
+            }
+          },
+          "required": [
+            "sceneId",
+            "approval",
+            "video",
+            "startFrame",
+            "durationFrames",
+            "sourceStartFrame"
+          ],
+          "additionalProperties": false
+        },
+        "assets": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "assetId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "versionId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "approval": {
+                  "type": "string",
+                  "enum": [
+                    "test-only",
+                    "approved"
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "const": "video"
+                },
+                "frames": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 216000
+                },
+                "provenance": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "license": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "licenseFile": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "derivedFrom": {
+                      "type": "object",
+                      "properties": {
+                        "assetId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "versionId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "region": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "mask": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "sha256"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "assetId",
+                        "versionId",
+                        "sha256",
+                        "region"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "provider": {
+                      "type": "string",
+                      "enum": [
+                        "local",
+                        "lemo",
+                        "ai",
+                        "blender"
+                      ]
+                    },
+                    "generator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "sourceJobId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
+                    },
+                    "blendSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "credit": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sourceSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "normalization": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "frameCountCheck": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 216000
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "license",
+                    "provider"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "assetId",
+                "versionId",
+                "path",
+                "sha256",
+                "approval",
+                "role",
+                "frames",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "assetId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "versionId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "approval": {
+                  "type": "string",
+                  "enum": [
+                    "test-only",
+                    "approved"
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "const": "narration"
+                },
+                "provenance": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "license": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "licenseFile": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "derivedFrom": {
+                      "type": "object",
+                      "properties": {
+                        "assetId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "versionId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "region": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "mask": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "sha256"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "assetId",
+                        "versionId",
+                        "sha256",
+                        "region"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "license"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "assetId",
+                "versionId",
+                "path",
+                "sha256",
+                "approval",
+                "role",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "assetId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "versionId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "approval": {
+                  "type": "string",
+                  "enum": [
+                    "test-only",
+                    "approved"
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "const": "font"
+                },
+                "provenance": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "license": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "licenseFile": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "derivedFrom": {
+                      "type": "object",
+                      "properties": {
+                        "assetId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "versionId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "region": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "mask": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "sha256"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "assetId",
+                        "versionId",
+                        "sha256",
+                        "region"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "license"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "assetId",
+                "versionId",
+                "path",
+                "sha256",
+                "approval",
+                "role",
+                "provenance"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "narration": {
+          "type": "object",
+          "properties": {
+            "voice": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "font": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "language": {
+              "type": "string",
+              "const": "vi"
+            },
+            "cues": {
+              "minItems": 1,
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "cueId": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  },
+                  "startFrame": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 215999
+                  },
+                  "durationFrames": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 216000
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 96
+                  }
+                },
+                "required": [
+                  "cueId",
+                  "startFrame",
+                  "durationFrames",
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "voice",
+            "font",
+            "language",
+            "cues"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "projectId",
+        "mode",
+        "approval",
+        "audio",
+        "template",
+        "canvas",
+        "scene",
+        "assets",
+        "narration"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "production"
+          ]
+        },
+        "approval": {
+          "type": "string",
+          "enum": [
+            "test-only",
+            "approved"
+          ]
+        },
+        "audio": {
+          "type": "string",
+          "enum": [
+            "silent",
+            "required"
+          ]
+        },
+        "template": {
+          "type": "string",
+          "const": "episode"
+        },
+        "canvas": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 4096,
+              "multipleOf": 2
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 4096,
+              "multipleOf": 2
+            },
+            "fps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "durationFrames": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 216000
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "fps",
+            "durationFrames"
+          ],
+          "additionalProperties": false
+        },
+        "scenes": {
+          "minItems": 2,
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sceneId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 72
+              },
+              "approval": {
+                "type": "string",
+                "enum": [
+                  "test-only",
+                  "approved"
+                ]
+              },
+              "video": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              "startFrame": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 215999
+              },
+              "durationFrames": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 216000
+              },
+              "sourceStartFrame": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 215999
+              }
+            },
+            "required": [
+              "sceneId",
+              "approval",
+              "video",
+              "startFrame",
+              "durationFrames",
+              "sourceStartFrame"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "narration": {
+          "type": "object",
+          "properties": {
+            "voice": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "font": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "language": {
+              "type": "string",
+              "const": "vi"
+            },
+            "cues": {
+              "minItems": 1,
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "cueId": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  },
+                  "sceneId": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  },
+                  "startFrame": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 215999
+                  },
+                  "durationFrames": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 216000
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 96
+                  }
+                },
+                "required": [
+                  "cueId",
+                  "startFrame",
+                  "durationFrames",
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "voice",
+            "font",
+            "language",
+            "cues"
+          ],
+          "additionalProperties": false
+        },
+        "assets": {
+          "minItems": 2,
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "assetId": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  },
+                  "versionId": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "approval": {
+                    "type": "string",
+                    "enum": [
+                      "test-only",
+                      "approved"
+                    ]
+                  },
+                  "role": {
+                    "type": "string",
+                    "const": "video"
+                  },
+                  "frames": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 216000
+                  },
+                  "provenance": {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "license": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "licenseFile": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "sha256"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "derivedFrom": {
+                        "type": "object",
+                        "properties": {
+                          "assetId": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                          },
+                          "versionId": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "region": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "mask": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "sha256": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "sha256"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "assetId",
+                          "versionId",
+                          "sha256",
+                          "region"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "local",
+                          "lemo",
+                          "ai",
+                          "blender"
+                        ]
+                      },
+                      "generator": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "sourceJobId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
+                      },
+                      "blendSha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "credit": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sourceSha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "normalization": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "frameCountCheck": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 216000
+                      }
+                    },
+                    "required": [
+                      "source",
+                      "license",
+                      "provider"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "assetId",
+                  "versionId",
+                  "path",
+                  "sha256",
+                  "approval",
+                  "role",
+                  "frames",
+                  "provenance"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "assetId": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  },
+                  "versionId": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "approval": {
+                    "type": "string",
+                    "enum": [
+                      "test-only",
+                      "approved"
+                    ]
+                  },
+                  "role": {
+                    "type": "string",
+                    "const": "narration"
+                  },
+                  "provenance": {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "license": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "licenseFile": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "sha256"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "derivedFrom": {
+                        "type": "object",
+                        "properties": {
+                          "assetId": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                          },
+                          "versionId": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "region": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "mask": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "sha256": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "sha256"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "assetId",
+                          "versionId",
+                          "sha256",
+                          "region"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "source",
+                      "license"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "assetId",
+                  "versionId",
+                  "path",
+                  "sha256",
+                  "approval",
+                  "role",
+                  "provenance"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "assetId": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  },
+                  "versionId": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "approval": {
+                    "type": "string",
+                    "enum": [
+                      "test-only",
+                      "approved"
+                    ]
+                  },
+                  "role": {
+                    "type": "string",
+                    "const": "font"
+                  },
+                  "provenance": {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "license": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "licenseFile": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "sha256"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "derivedFrom": {
+                        "type": "object",
+                        "properties": {
+                          "assetId": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                          },
+                          "versionId": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "region": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "mask": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "sha256": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "sha256"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "assetId",
+                          "versionId",
+                          "sha256",
+                          "region"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "source",
+                      "license"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "assetId",
+                  "versionId",
+                  "path",
+                  "sha256",
+                  "approval",
+                  "role",
+                  "provenance"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "projectId",
+        "mode",
+        "approval",
+        "audio",
+        "template",
+        "canvas",
+        "scenes",
+        "assets"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "production"
+          ]
+        },
+        "approval": {
+          "type": "string",
+          "enum": [
+            "test-only",
+            "approved"
+          ]
+        },
+        "audio": {
+          "type": "string",
+          "const": "silent"
+        },
+        "template": {
+          "type": "string",
+          "const": "product-3d"
+        },
+        "canvas": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 4096,
+              "multipleOf": 2
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 4096,
+              "multipleOf": 2
+            },
+            "fps": {
+              "type": "integer",
+              "minimum": 24,
+              "maximum": 60
+            },
+            "durationFrames": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 216000
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "fps",
+            "durationFrames"
+          ],
+          "additionalProperties": false
+        },
+        "scene": {
+          "type": "object",
+          "properties": {
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "approval": {
+              "type": "string",
+              "enum": [
+                "test-only",
+                "approved"
+              ]
+            },
+            "video": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "font": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "startFrame": {
+              "type": "number",
+              "const": 0
+            },
+            "durationFrames": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 216000
+            },
+            "sourceStartFrame": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 215999
+            },
+            "hook": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 48
+            },
+            "callout": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "cta": {
+              "default": "ĐẶT NGAY",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24
+            }
+          },
+          "required": [
+            "sceneId",
+            "approval",
+            "video",
+            "font",
+            "startFrame",
+            "durationFrames",
+            "sourceStartFrame",
+            "hook",
+            "callout"
+          ],
+          "additionalProperties": false
+        },
+        "assets": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "assetId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "versionId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "approval": {
+                  "type": "string",
+                  "enum": [
+                    "test-only",
+                    "approved"
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "const": "video"
+                },
+                "frames": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 216000
+                },
+                "provenance": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "license": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "licenseFile": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "derivedFrom": {
+                      "type": "object",
+                      "properties": {
+                        "assetId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "versionId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "region": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "mask": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "sha256"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "assetId",
+                        "versionId",
+                        "sha256",
+                        "region"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "provider": {
+                      "type": "string",
+                      "enum": [
+                        "local",
+                        "lemo",
+                        "ai",
+                        "blender"
+                      ]
+                    },
+                    "generator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "sourceJobId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
+                    },
+                    "blendSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "credit": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sourceSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "normalization": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "frameCountCheck": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 216000
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "license",
+                    "provider"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "assetId",
+                "versionId",
+                "path",
+                "sha256",
+                "approval",
+                "role",
+                "frames",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "assetId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "versionId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "approval": {
+                  "type": "string",
+                  "enum": [
+                    "test-only",
+                    "approved"
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "const": "font"
+                },
+                "provenance": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "license": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "licenseFile": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "derivedFrom": {
+                      "type": "object",
+                      "properties": {
+                        "assetId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "versionId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "region": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "mask": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "sha256"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "assetId",
+                        "versionId",
+                        "sha256",
+                        "region"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "license"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "assetId",
+                "versionId",
+                "path",
+                "sha256",
+                "approval",
+                "role",
+                "provenance"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "projectId",
+        "mode",
+        "approval",
+        "audio",
+        "template",
+        "canvas",
+        "scene",
+        "assets"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "production"
+          ]
+        },
+        "approval": {
+          "type": "string",
+          "enum": [
+            "test-only",
+            "approved"
+          ]
+        },
+        "audio": {
+          "type": "string",
+          "const": "silent"
+        },
+        "template": {
+          "type": "string",
+          "const": "garment-clip"
+        },
+        "canvas": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "const": 1080
+                },
+                "height": {
+                  "type": "number",
+                  "const": 1920
+                },
+                "fps": {
+                  "type": "number",
+                  "const": 30
+                },
+                "durationFrames": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 216000
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "fps",
+                "durationFrames"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "const": 1080
+                },
+                "height": {
+                  "type": "number",
+                  "const": 1350
+                },
+                "fps": {
+                  "type": "number",
+                  "const": 30
+                },
+                "durationFrames": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 216000
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "fps",
+                "durationFrames"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "const": 2160
+                },
+                "height": {
+                  "type": "number",
+                  "const": 3840
+                },
+                "fps": {
+                  "type": "number",
+                  "const": 30
+                },
+                "durationFrames": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 216000
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "fps",
+                "durationFrames"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "scene": {
+          "type": "object",
+          "properties": {
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "garmentTemplate": {
+              "type": "string",
+              "enum": [
+                "polo-vertical-9x16",
+                "polo-feed-4x5",
+                "shirt-lookbook-9x16"
+              ]
+            },
+            "approval": {
+              "type": "string",
+              "enum": [
+                "test-only",
+                "approved"
+              ]
+            },
+            "background": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "video": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "font": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "startFrame": {
+              "type": "number",
+              "const": 0
+            },
+            "durationFrames": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 216000
+            },
+            "sourceStartFrame": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 215999
+            },
+            "framing": {
+              "type": "object",
+              "properties": {
+                "left": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4096
+                },
+                "top": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4096
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 4096,
+                  "multipleOf": 2
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 4096,
+                  "multipleOf": 2
+                },
+                "borderRadius": {
+                  "default": 28,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 240
+                },
+                "fit": {
+                  "default": "cover",
+                  "type": "string",
+                  "enum": [
+                    "cover",
+                    "contain"
+                  ]
+                }
+              },
+              "required": [
+                "left",
+                "top",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false
+            },
+            "hook": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 48
+            },
+            "cta": {
+              "default": "ĐẶT NGAY",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24
+            }
+          },
+          "required": [
+            "sceneId",
+            "garmentTemplate",
+            "approval",
+            "background",
+            "video",
+            "font",
+            "startFrame",
+            "durationFrames",
+            "sourceStartFrame",
+            "framing",
+            "hook"
+          ],
+          "additionalProperties": false
+        },
+        "assets": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "assetId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "versionId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "approval": {
+                  "type": "string",
+                  "enum": [
+                    "test-only",
+                    "approved"
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "const": "background"
+                },
+                "provenance": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "license": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "licenseFile": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "derivedFrom": {
+                      "type": "object",
+                      "properties": {
+                        "assetId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "versionId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "region": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "mask": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "sha256"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "assetId",
+                        "versionId",
+                        "sha256",
+                        "region"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "license"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "assetId",
+                "versionId",
+                "path",
+                "sha256",
+                "approval",
+                "role",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "assetId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "versionId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "approval": {
+                  "type": "string",
+                  "enum": [
+                    "test-only",
+                    "approved"
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "const": "video"
+                },
+                "frames": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 216000
+                },
+                "provenance": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "license": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "licenseFile": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "derivedFrom": {
+                      "type": "object",
+                      "properties": {
+                        "assetId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "versionId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "region": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "mask": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "sha256"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "assetId",
+                        "versionId",
+                        "sha256",
+                        "region"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "provider": {
+                      "type": "string",
+                      "enum": [
+                        "local",
+                        "lemo",
+                        "ai",
+                        "blender"
+                      ]
+                    },
+                    "generator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "sourceJobId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
+                    },
+                    "blendSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "credit": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sourceSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "normalization": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "frameCountCheck": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 216000
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "license",
+                    "provider"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "assetId",
+                "versionId",
+                "path",
+                "sha256",
+                "approval",
+                "role",
+                "frames",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "assetId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "versionId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "approval": {
+                  "type": "string",
+                  "enum": [
+                    "test-only",
+                    "approved"
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "const": "font"
+                },
+                "provenance": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "license": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "licenseFile": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "derivedFrom": {
+                      "type": "object",
+                      "properties": {
+                        "assetId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "versionId": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "region": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "mask": {
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "sha256"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "assetId",
+                        "versionId",
+                        "sha256",
+                        "region"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "license"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "assetId",
+                "versionId",
+                "path",
+                "sha256",
+                "approval",
+                "role",
+                "provenance"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "projectId",
+        "mode",
+        "approval",
+        "audio",
+        "template",
+        "canvas",
+        "scene",
+        "assets"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

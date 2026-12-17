@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Khoảng lặng",
+  "workflow": "philosophy",
+  "audience": "Người xem cần một phút nghỉ trong ngày",
+  "goal": "Gợi một khoảng dừng bằng hình ảnh gợn nước lắng xuống",
+  "maxSeconds": 18,
+  "opening": "Có khi ta cần dừng lại một nhịp.",
+  "message": "Mặt nước lặng dần khi ta thôi khuấy động.",
+  "closing": "Hãy dành cho mình một khoảng lặng."
+}

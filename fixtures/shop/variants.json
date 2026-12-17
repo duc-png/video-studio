@@ -1,0 +1,13 @@
+{
+  "variants": [
+    {
+      "variantId": "variant-a",
+      "hook": "ÁO POLO DỆT KIM\nTHOÁNG MÁT CẢ NGÀY"
+    },
+    {
+      "variantId": "variant-b",
+      "hook": "GIỮ PHOM CHUẨN\nÍT NHĂN DỄ ỦI",
+      "cta": "CHỌN SIZE NGAY"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="wall" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f3f0ff"/>
+      <stop offset="1" stop-color="#c6c9ef"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".47" cy=".45" r=".65">
+      <stop stop-color="#faf7ff"/>
+      <stop offset="1" stop-color="#dbdbf4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#wall)"/>
+  <ellipse cx="546" cy="950" rx="695" ry="670" fill="url(#halo)"/>
+  <path d="M72 124v1672M1008 124v1672M72 165h936M72 1755h936" fill="none" stroke="#4d4c91" stroke-opacity=".17"/>
+  <path d="M72 165h28m-28 0v28m936-28h-28m28 0v28M72 1755h28m-28 0v-28m936 28h-28m28 0v-28" fill="none" stroke="#37396b" stroke-opacity=".45" stroke-width="2"/>
+</svg>

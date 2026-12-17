@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Nhịp 2 - Sóng giao thoa</title>
+  <style>html,body { margin: 0; overflow: hidden; background: #142233; } canvas { display: block; }</style>
+</head>
+<body>
+  <canvas id="scene" width="1280" height="720"></canvas>
+  <script type="module">
+    import { clamp, lerp } from '/core/lib.js';
+    const canvas = document.querySelector('#scene');
+    const ctx = canvas.getContext('2d');
+    const centers = [[430, 390, '#8ad4c8'], [850, 390, '#e8c98e']];
+
+    function draw(t) {
+      const grad = ctx.createLinearGradient(0, 0, 0, 720);
+      grad.addColorStop(0, '#121d2d');
+      grad.addColorStop(1, '#1c3147');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1280, 720);
+
+      const damping = clamp(1 - t / 6.2, 0.22, 1);
+      for (const [cx, cy, color] of centers) {
+        for (let ring = 0; ring < 6; ring++) {
+          const phase = ((t * 0.52 + ring * 0.34) % 2.1) / 2.1;
+          ctx.globalAlpha = (1 - phase) * 0.65 * damping;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = lerp(3.4, 1.1, phase);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, lerp(18, 460, phase), lerp(10, 210, phase), 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    window.DUR = 5;
+    window.render = draw;
+    draw(0);
+    window.READY = true;
+  </script>
+</body>
+</html>

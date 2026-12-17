@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Quảng cáo áo polo</title>
+  <style>
+    @font-face { font-family: Polo; src: url('./assets/polo-bold.ttf') format('truetype'); font-weight: 700; font-display: block; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    #polo { position: relative; isolation: isolate; width: 1080px; height: 1920px; overflow: hidden; color: #21264e; font: 700 36px Polo, sans-serif; }
+    .plate { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: fill; }
+    #hook-copy { position: absolute; top: 205px; left: 103px; width: 874px; margin: 0; padding-top: 65px; opacity: 0; font-size: 94px; line-height: 1.02; letter-spacing: -.047em; white-space: pre-line; overflow-wrap: anywhere; }
+    #hook-copy[data-fixture]::before { content: attr(data-fixture); position: absolute; left: 0; top: 0; color: #484e82; font-size: 26px; letter-spacing: .16em; }
+    #cta-copy { position: absolute; top: 1566px; left: 103px; display: grid; min-width: 335px; max-width: 874px; min-height: 99px; margin: 0; padding: 21px 37px; opacity: 0; place-items: center; border-radius: 8px; color: #f9f7ff; background: #252c78; font-size: 40px; letter-spacing: .065em; text-align: center; overflow-wrap: anywhere; }
+  </style>
+  <script src="./assets/gsap.min.js"></script>
+</head>
+<body>
+  <main id="polo" data-hf-id="polo" data-composition-id="polo" data-width="1080" data-height="1920" data-start="0" data-duration="10" data-fps="30">
+    <img id="background" class="clip plate" data-hf-id="background" data-start="0" data-duration="10" data-track-index="0" src="./assets/background.__BACKGROUND_EXT__" alt="">
+    <img id="foreground" class="clip plate" data-hf-id="foreground" data-start="0" data-duration="10" data-track-index="1" src="./assets/foreground.__FOREGROUND_EXT__" alt="Áo polo">
+    <h1 id="hook-copy" class="clip" data-hf-id="hook-copy" data-start="0" data-duration="10" data-track-index="2"__FIXTURE_LABEL__>__HOOK_COPY__</h1>
+    <p id="cta-copy" class="clip" data-hf-id="cta-copy" data-start="5.8" data-duration="4.2" data-track-index="3">__CTA_COPY__</p>
+  </main>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const timeline = gsap.timeline({ paused: true });
+    timeline.fromTo('#hook-copy', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, 0.12);
+    timeline.set('#cta-copy', { y: 18, opacity: 0 }, 0);
+    timeline.to('#cta-copy', { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }, 5.8);
+    timeline.set({}, {}, 10);
+    window.__timelines.polo = timeline;
+  </script>
+</body>
+</html>

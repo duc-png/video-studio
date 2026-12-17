@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Hai khoảnh khắc của Minh",
+  "workflow": "animation-2d",
+  "audience": "Người xem trẻ yêu thích hoạt hình 2D kể chuyện đời thường",
+  "goal": "Kiểm chứng tính nhất quán của nhân vật Minh và thư viện chuyển động 2D tái sử dụng qua hai bối cảnh khác nhau",
+  "maxSeconds": 18,
+  "opening": "Buổi sớm ngoài sân gạch, Minh bước chậm rãi đón nắng mới.",
+  "message": "Chiều muộn bên bàn học, cậu lặng lẽ gật đầu ghi lại điều vừa hiểu.",
+  "closing": "Hai khoảnh khắc khép lại một ngày học tập trọn vẹn."
+}

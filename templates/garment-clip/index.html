@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Quảng cáo may mặc từ clip cục bộ</title>
+  <style>
+    @font-face { font-family: GarmentShop; src: url('./assets/polo-bold.ttf') format('truetype'); font-weight: 700; font-display: block; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: __WIDTH__px; height: __HEIGHT__px; overflow: hidden; }
+    #garment-clip { position: relative; isolation: isolate; width: __WIDTH__px; height: __HEIGHT__px; overflow: hidden; color: #21264e; font: 700 __BASE_FONT__px GarmentShop, sans-serif; }
+    #background { position: absolute; inset: 0; width: __WIDTH__px; height: __HEIGHT__px; object-fit: fill; }
+    #garment-video {
+      position: absolute;
+      top: __FRAME_TOP__px;
+      left: __FRAME_LEFT__px;
+      width: __FRAME_WIDTH__px;
+      height: __FRAME_HEIGHT__px;
+      border-radius: __FRAME_RADIUS__px;
+      object-fit: __FRAME_FIT__;
+      background: #e9ecf6;
+      border: 2px solid rgba(33, 38, 78, 0.12);
+    }
+    #hook-copy {
+      position: absolute;
+      __HOOK_STYLE__
+      margin: 0;
+      opacity: 0;
+      line-height: 1.04;
+      letter-spacing: -.042em;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    #hook-copy[data-fixture]::before {
+      content: attr(data-fixture);
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #484e82;
+      font-size: __FIXTURE_FONT__px;
+      letter-spacing: .16em;
+    }
+    #cta-copy {
+      position: absolute;
+      __CTA_STYLE__
+      display: grid;
+      margin: 0;
+      opacity: 0;
+      place-items: center;
+      color: #f9f7ff;
+      background: #252c78;
+      letter-spacing: .065em;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <script src="./assets/gsap.min.js"></script>
+</head>
+<body>
+  <main id="garment-clip" data-hf-id="garment-clip" data-composition-id="garment-clip" data-width="__WIDTH__" data-height="__HEIGHT__" data-start="0" data-duration="__DURATION__" data-fps="__FPS__">
+    <img id="background" class="clip" data-hf-id="background" data-start="0" data-duration="__DURATION__" data-track-index="0" src="./assets/background.__BACKGROUND_EXT__" alt="">
+    <video id="garment-video" class="clip" data-hf-id="garment-video" src="./assets/garment.mp4" data-start="0" data-duration="__DURATION__" data-media-start="__MEDIA_START__" data-track-index="1" data-has-audio="false" muted playsinline></video>
+    <h1 id="hook-copy" class="clip" data-hf-id="hook-copy" data-start="0" data-duration="__DURATION__" data-track-index="2"__FIXTURE_LABEL__>__HOOK_COPY__</h1>
+    <p id="cta-copy" class="clip" data-hf-id="cta-copy" data-start="__CTA_START__" data-duration="__CTA_DURATION__" data-track-index="3">__CTA_COPY__</p>
+  </main>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const timeline = gsap.timeline({ paused: true });
+    timeline.fromTo('#hook-copy', { y: __HOOK_Y__, opacity: 0 }, { y: 0, opacity: 1, duration: __ANIM_DURATION__, ease: 'power2.out' }, __HOOK_DELAY__);
+    timeline.set('#cta-copy', { y: __CTA_Y__, opacity: 0 }, 0);
+    timeline.to('#cta-copy', { y: 0, opacity: 1, duration: __ANIM_DURATION__, ease: 'power2.out' }, __CTA_START__);
+    timeline.set({}, {}, __DURATION__);
+    window.__timelines['garment-clip'] = timeline;
+  </script>
+</body>
+</html>

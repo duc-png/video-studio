@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Minh - Cảnh 2: Góc học tập chiều muộn</title>
+  <style>html, body { margin: 0; overflow: hidden; background: #385360; } canvas { display: block; }</style>
+</head>
+<body>
+  <canvas id="scene" width="1280" height="720"></canvas>
+  <script type="module">
+    import { clamp, lerp, ss } from '/core/lib.js';
+    import { blendMotions, evaluateMotion } from '/studio-2d/motion-library.mjs';
+    import { drawCharacterMinh } from '/studio-2d/character-2d.mjs';
+
+    const spec = await (await fetch('/studio-2d/character-minh.json')).json();
+    const canvas = document.querySelector('#scene');
+    const ctx = canvas.getContext('2d');
+
+    function drawStudyRoom(t) {
+      const wall = ctx.createLinearGradient(0, 0, 0, 540);
+      wall.addColorStop(0, '#626b8a');
+      wall.addColorStop(1, '#555e7b');
+      ctx.fillStyle = wall;
+      ctx.fillRect(0, 0, 1280, 540);
+
+      // Khung cửa sổ xanh sáng bên trái
+      ctx.fillStyle = '#92b6c7';
+      ctx.fillRect(120, 110, 250, 260);
+      ctx.strokeStyle = '#6c7694';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(120, 110, 250, 260);
+      ctx.beginPath();
+      ctx.moveTo(245, 110);
+      ctx.lineTo(245, 370);
+      ctx.moveTo(120, 240);
+      ctx.lineTo(370, 240);
+      ctx.stroke();
+
+      // Kệ sách phía sau bên phải
+      ctx.fillStyle = '#697391';
+      ctx.fillRect(880, 130, 260, 390);
+      ctx.fillStyle = '#8692b0';
+      for (let row = 0; row < 3; row++) {
+        ctx.fillRect(900, 165 + row * 110, 220, 10);
+        ctx.fillRect(915 + row * 18, 185 + row * 110, 24, 72);
+        ctx.fillRect(948 + row * 18, 195 + row * 110, 20, 62);
+        ctx.fillRect(976 + row * 18, 180 + row * 110, 26, 77);
+      }
+
+      // Sàn phòng và bàn học bên phải nhân vật
+      ctx.fillStyle = '#68718f';
+      ctx.fillRect(0, 540, 1280, 180);
+
+      ctx.fillStyle = '#7983a1';
+      ctx.fillRect(730, 455, 250, 18);
+      ctx.fillRect(755, 473, 18, 150);
+      ctx.fillRect(940, 473, 18, 150);
+
+      // Trang vở mở trên bàn
+      const glow = 0.85 + Math.sin(t * 2) * 0.08;
+      ctx.fillStyle = `rgba(215, 232, 238, ${glow})`;
+      ctx.fillRect(785, 443, 110, 12);
+    }
+
+    function draw(t) {
+      drawStudyRoom(t);
+      const approach = ss(clamp(t / 1.5, 0, 1));
+      const listenBlend = ss(clamp((t - 1.25) / 0.5, 0, 1));
+      const x = lerp(485, 560, approach);
+      const pose = listenBlend <= 0
+        ? evaluateMotion('walk-stride', t)
+        : blendMotions('walk-stride', 'nod-listen', t, listenBlend);
+
+      ctx.fillStyle = 'rgba(25, 38, 45, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(x, 632, 52, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawCharacterMinh(ctx, spec, pose, { x, y: 628, scale: 1.52, facing: 1 });
+    }
+
+    window.DUR = 5;
+    window.render = draw;
+    draw(0);
+    window.READY = true;
+  </script>
+</body>
+</html>

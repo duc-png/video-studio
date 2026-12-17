@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Creative Studio — Cổng Tài liệu &amp; Thành phẩm</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#overview" class="brand" data-nav="overview">
+        <span class="brand-mark">AC</span>
+        <span class="brand-text">
+          <strong>AI Creative Studio</strong>
+          <small>video-studio · Tài liệu &amp; Showcase</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-nav="overview">Tổng quan</button>
+        <button class="nav-btn" data-nav="docs">Tài liệu (10)</button>
+        <button class="nav-btn" data-nav="gallery">Thành phẩm (8)</button>
+        <button class="nav-btn" data-nav="share">Web AI &amp; Deploy</button>
+      </nav>
+      <div class="topbar-actions">
+        <div class="search-box">
+          <input id="global-search" type="search" placeholder="Tìm trong 10 tài liệu..." aria-label="Tìm kiếm tài liệu">
+          <div id="search-results" class="search-dropdown hidden"></div>
+        </div>
+        <button id="theme-toggle" class="icon-btn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root" class="container">
+    <section id="view-overview" class="view active">
+      <div class="hero">
+        <div>
+          <span class="pill pill-primary">Node.js 26 · HyperFrames 0.9.7 · OpenMotion Studio</span>
+          <h1>AI Creative Studio (<code>video-studio</code>)</h1>
+          <p class="hero-lead">
+            Hệ thống sản xuất video tất định cho quảng cáo thời trang, đồ gia dụng 3D, hoạt hình 2D/3D và video triết học tiếng Việt — dùng chung thư viện tài sản bất biến, <code>ProjectManifest v1</code> và trình biên tập timeline <strong>OpenMotion Studio</strong>.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-open-doc="architecture">Đọc Kiến trúc &amp; 6 Repo</button>
+            <button class="btn btn-secondary" data-nav="gallery">Xem Thành phẩm mẫu</button>
+            <button class="btn btn-ghost" data-nav="share">Nạp vào NotebookLM</button>
+          </div>
+        </div>
+        <div class="hero-status" id="hero-status-card">
+          <h3>Trạng thái nghiệm thu trung thực</h3>
+          <ul class="status-list" id="hero-status-list"></ul>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="section-head">
+        <h2>Ranh giới 6 kho mã nguồn trong Workspace</h2>
+        <p>Tất cả 6 kho upstream được giữ sạch Git; <code>video-studio/</code> tách biệt rõ phần tích hợp trực tiếp và phần adapter runtime tùy chọn (<code>opt-in</code>).</p>
+      </div>
+      <div class="repo-grid">
+        <article class="card">
+          <div class="card-top"><span class="tag tag-direct">Trực tiếp</span><code>Apache-2.0</code></div>
+          <h3>OpenMotion</h3>
+          <p>Giữ Studio UI, timeline editor, revision, worker render, linter <code>lint-project.mjs</code> và trình đọc ZIP <code>readProjectZip</code>.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="tag tag-direct">Trực tiếp · 0.9.7</span><code>Apache-2.0</code></div>
+          <h3>HyperFrames</h3>
+          <p>Biên dịch HTML5 composition sang MP4 qua Chromium headless + FFmpeg theo đúng phiên bản ghim trong lockfile OpenMotion.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="tag tag-direct">Trực tiếp · 3.15.0</span><code>GreenSock Std</code></div>
+          <h3>GSAP</h3>
+          <p>Đóng gói cục bộ <code>gsap.min.js</code> cho các mẫu <code>polo</code>, <code>garment-clip</code> và <code>product-3d</code>, đăng ký trên <code>window.__timelines</code>.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="tag tag-direct">Trực tiếp (6 tệp MIT)</span><code>MIT</code></div>
+          <h3>Lemo-Opuscar</h3>
+          <p>Chỉ mượn 6 tệp renderer MIT với <code>LEMO_FETCH=0</code> để render cảnh HTML tự viết. Không dùng demo/prompt <code>CC BY-NC 4.0</code>.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="tag tag-optin">Opt-in · HTTP :8100</span><code>MIT</code></div>
+          <h3>FlowKit (<code>P3-02</code>)</h3>
+          <p>Adapter loopback kiểm readiness, bàn giao UI (không tự động đăng nhập/CAPTCHA), poll/hủy job và nhập MP4 AI. <em>Chờ phiên Flow UI thật.</em></p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="tag tag-optin">Opt-in · MCP stdio</span><code>GPL-3.0-or-later</code></div>
+          <h3>MCP for Blender (<code>P3-03</code>)</h3>
+          <p>Tiến trình MCP <code>stdio</code> tách biệt (<code>SAFE_MODE=1</code>), dựng bàn xoay giới hạn, lưu <code>.blend</code> mới và render cách ly <code>-Y --network=none</code>. <strong>Đạt 6/6 live.</strong></p>
+        </article>
+      </div>
+
+      <div class="section-head">
+        <h2>Lệnh CLI dùng nhiều nhất</h2>
+        <p>Chạy từ thư mục <code>e:\Video_technology_pool\video-studio</code> trên PowerShell (nhấn để sao chép).</p>
+      </div>
+      <div class="cheatsheet-grid" id="cheatsheet-grid"></div>
+    </section>
+
+    <section id="view-docs" class="view">
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docs-sidebar" aria-label="Danh mục tài liệu"></aside>
+        <article class="docs-content">
+          <div class="doc-meta" id="doc-meta"></div>
+          <div id="doc-body" class="markdown-body"></div>
+          <div class="doc-pager" id="doc-pager"></div>
+        </article>
+        <aside class="docs-toc" aria-label="Mục lục trang">
+          <h4>Mục lục</h4>
+          <ul id="toc-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-gallery" class="view">
+      <div class="section-head gallery-head">
+        <div>
+          <h2>Thư viện thành phẩm &amp; Bằng chứng QC</h2>
+          <p id="gallery-subtitle">Hiển thị ảnh đối chiếu QC trực tiếp; phát video MP4 đầy đủ khi chạy qua server cục bộ <code>scripts/serve-portal.mjs</code> hoặc build kèm <code>--with-videos</code>.</p>
+        </div>
+        <div class="filter-bar" id="gallery-filters">
+          <button class="filter-btn active" data-filter="all">Tất cả</button>
+          <button class="filter-btn" data-filter="garment-clip">garment-clip</button>
+          <button class="filter-btn" data-filter="product-3d">product-3d</button>
+          <button class="filter-btn" data-filter="polo">polo</button>
+          <button class="filter-btn" data-filter="episode">episode</button>
+        </div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <section id="view-share" class="view">
+      <div class="section-head">
+        <h2>Đưa dự án lên Web &amp; Nạp cho AI đọc hiểu</h2>
+        <p>Ba quy trình độc lập giúp bạn đọc trực quan trên web, xuất bản GitHub Pages / DeepWiki hoặc tải lên Google NotebookLM.</p>
+      </div>
+      <div class="share-grid">
+        <article class="card">
+          <h3>1. Nạp vào Google NotebookLM / Web AI</h3>
+          <p>Script <code>scripts/export-ai-bundle.mjs</code> gom sạch 10 tài liệu và toàn bộ mã nguồn/schema (loại bỏ <code>.runtime/</code>, <code>outputs/</code>, file nhị phân) vào <code>exports/ai-bundle/</code>.</p>
+          <div id="ai-bundle-links" class="bundle-list"></div>
+          <div class="prompt-box">
+            <strong>Gợi ý câu hỏi mẫu sau khi tải lên NotebookLM:</strong>
+            <ul>
+              <li>“Tóm tắt kiến trúc <code>video-studio</code> và ranh giới giữa 4 repo trực tiếp với 2 adapter opt-in.”</li>
+              <li>“Giải thích luồng shop may mặc <code>SHOP-01</code> (<code>cli.mjs shop</code>) đảm bảo bất biến nền và clip nguồn thế nào?”</li>
+              <li>“Hai hạng mục <code>P0B-01</code> và <code>P3-02</code> cần bước gì để chốt xác minh trực tiếp?”</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>2. Đẩy lên GitHub &amp; Mở DeepWiki / GitHub Pages</h3>
+          <p><code>.gitignore</code> đã chặn sẵn <code>.runtime/</code>, <code>outputs/</code>, <code>exports/</code> và <code>portal/media/videos/</code>. Workflow <code>.github/workflows/deploy-portal.yml</code> sẽ tự build và publish portal lên GitHub Pages khi push nhánh <code>main</code>.</p>
+          <pre class="code-snippet"><code>cd e:\Video_technology_pool\video-studio
+git init -b main
+git add .
+git commit -m "Initial commit: video-studio docs, CLI, adapters and portal"
+git remote add origin https://github.com/&lt;USER&gt;/&lt;REPO&gt;.git
+git push -u origin main</code></pre>
+          <p class="muted">Sau khi đẩy lên GitHub: vào <strong>Settings → Pages → Source: GitHub Actions</strong> để bật web portal; hoặc đổi URL thành <code>deepwiki.com/&lt;USER&gt;/&lt;REPO&gt;</code> để AI tự vẽ wiki giải thích mã nguồn.</p>
+        </article>
+
+        <article class="card">
+          <h3>3. Chạy cục bộ hoặc Deploy Cloudflare / Vercel</h3>
+          <p>Chạy máy chủ loopback cục bộ (hỗ trợ phát &amp; tua MP4 qua HTTP Range từ <code>outputs/</code>):</p>
+          <pre class="code-snippet"><code>$node = '.runtime/tools/node/node-v26.11.1-win-x64/node.exe'
+&amp; $node scripts/export-ai-bundle.mjs
+&amp; $node scripts/build-portal.mjs
+&amp; $node scripts/serve-portal.mjs 4173</code></pre>
+          <p class="muted">Nếu muốn mang theo cả các tệp MP4 mẫu khi deploy thư mục <code>portal/</code> lên Cloudflare Pages / Vercel / Netlify, thêm cờ <code>--with-videos</code> khi chạy <code>build-portal.mjs</code>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="media-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title"></h3>
+          <small id="modal-specs"></small>
+        </div>
+        <button class="icon-btn" data-close-modal aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>AI Creative Studio (<code>video-studio</code>) · Cổng tài liệu nội bộ</span>
+      <span id="footer-generated"></span>
+    </div>
+  </footer>
+</body>
+</html>

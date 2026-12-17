@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Nhịp 1 - Giọt rơi</title>
+  <style>html,body { margin: 0; overflow: hidden; background: #131a2c; } canvas { display: block; }</style>
+</head>
+<body>
+  <canvas id="scene" width="1280" height="720"></canvas>
+  <script type="module">
+    import { clamp, lerp, ss } from '/core/lib.js';
+    const canvas = document.querySelector('#scene');
+    const ctx = canvas.getContext('2d');
+    const waterY = 500;
+    const dropX = 520;
+
+    function draw(t) {
+      const grad = ctx.createLinearGradient(0, 0, 0, 720);
+      grad.addColorStop(0, '#131a2c');
+      grad.addColorStop(0.68, '#283953');
+      grad.addColorStop(0.7, '#1d2d44');
+      grad.addColorStop(1, '#101a2a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1280, 720);
+
+      // Nhành thông tĩnh phía trên trái
+      ctx.strokeStyle = '#1b2638';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-20, 130);
+      ctx.quadraticCurveTo(260, 145, dropX, 180);
+      ctx.stroke();
+
+      ctx.fillStyle = '#7593a6';
+      ctx.fillRect(0, waterY, 1280, 2);
+
+      // Giọt nước tụ rồi rơi lúc t = 0.6..2.0s
+      if (t < 2.0) {
+        const gather = ss(clamp(t / 0.6, 0, 1));
+        const fall = ss(clamp((t - 0.6) / 1.4, 0, 1));
+        const y = lerp(188, waterY - 6, fall * fall);
+        const rx = lerp(3, 8, gather) * (1 - 0.18 * fall);
+        const ry = lerp(3, 12, gather) * (1 + 0.35 * fall);
+        ctx.fillStyle = '#f2d399';
+        ctx.beginPath();
+        ctx.ellipse(dropX, y, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        for (let i = 0; i < 3; i++) {
+          const p = clamp((t - 2.0 - i * 0.32) / 2.4, 0, 1);
+          if (p <= 0 || p >= 1) continue;
+          ctx.globalAlpha = 0.75 * (1 - p);
+          ctx.strokeStyle = '#f2d399';
+          ctx.lineWidth = lerp(3.2, 1, p);
+          ctx.beginPath();
+          ctx.ellipse(dropX, waterY + 2, lerp(10, 360, p), lerp(3, 38, p), 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    window.DUR = 5;
+    window.render = draw;
+    draw(0);
+    window.READY = true;
+  </script>
+</body>
+</html>
